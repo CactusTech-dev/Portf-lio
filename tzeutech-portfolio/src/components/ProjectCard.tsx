@@ -1,60 +1,131 @@
-import type { Project } from '../types/project';
+interface ProjectCardProps {
+  title: string;
+  description: string;
+  image?: string;
+  tags?: string[];
+  links?: {
+    live?: string;
+    github?: string;
+  };
+}
 
-type ProjectCardProps = Pick<Project, 'title' | 'description' | 'image' | 'tags' | 'links'>;
+export default function ProjectCard({ 
+  title, 
+  description, 
+  image, 
+  tags = [], 
+  links 
+}: ProjectCardProps) {
+  // Gera screenshot automática se houver link live, senão usa imagem local
+  const previewUrl = links?.live 
+    ? `https://s.wordpress.com/mshots/v1/${encodeURIComponent(links.live)}?w=600`
+    : image;
 
-export default function ProjectCard({ title, description, image, tags, links }: ProjectCardProps) {
   return (
-    <div className="project-card">
-      <div className="project-image-wrapper">
+    <div 
+      className="project-card" 
+      style={{ 
+        background: '#0d131f', 
+        border: '1px solid #1e293b', 
+        borderRadius: '12px', 
+        overflow: 'hidden', 
+        display: 'flex', 
+        flexDirection: 'column',
+        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.25)',
+        transition: 'transform 0.2s ease, border-color 0.2s ease'
+      }}
+    >
+      {/* Topo / Thumbnail do Site */}
+      <div style={{ height: '180px', width: '100%', position: 'relative', background: '#111827', overflow: 'hidden' }}>
         <img 
-          src={image} 
+          src={previewUrl} 
           alt={title}
-          className="project-image" 
+          style={{ 
+            width: '100%', 
+            height: '100%', 
+            objectFit: 'cover', 
+            objectPosition: 'top',
+            display: 'block' 
+          }}
           onError={(e) => {
             e.currentTarget.style.display = 'none';
-            // Show fallback wrapper on error
             const fallback = e.currentTarget.nextElementSibling as HTMLElement;
             if (fallback) fallback.style.display = 'flex';
           }}
         />
-        <div className="project-image-fallback" style={{ display: 'none' }}>
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-            <line x1="8" y1="21" x2="16" y2="21"></line>
-            <line x1="12" y1="17" x2="12" y2="21"></line>
-          </svg>
-          <span className="project-fallback-tag">{tags[0]}</span>
+        
+        {/* Fallback caso a imagem não carregue */}
+        <div 
+          style={{ 
+            display: 'none', 
+            position: 'absolute', 
+            inset: 0, 
+            alignItems: 'center', 
+            justifyContent: 'center',
+            background: '#131b2e',
+            color: '#94a3b8',
+            fontWeight: 600,
+            fontSize: '14px'
+          }}
+        >
+          {title}
         </div>
       </div>
 
-      <div className="project-card-body">
-        <div className="project-tags-container">
+      {/* Conteúdo do Card */}
+      <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+        {/* Tags */}
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '14px' }}>
           {tags.map((tech, index) => (
-            <span key={index} className="project-tag">
+            <span 
+              key={`${tech}-${index}`} 
+              style={{ 
+                background: '#1e293b', 
+                color: '#93c5fd', 
+                border: '1px solid #334155',
+                padding: '3px 8px', 
+                borderRadius: '6px', 
+                fontSize: '11px',
+                fontWeight: 600,
+                letterSpacing: '0.5px',
+                textTransform: 'uppercase'
+              }}
+            >
               {tech}
             </span>
           ))}
         </div>
-        <h3 className="project-title">
+
+        {/* Título e Descrição */}
+        <h3 style={{ margin: '0 0 8px 0', fontSize: '18px', color: '#f8fafc', fontWeight: 700 }}>
           {title}
         </h3>
-        <p className="project-description">{description}</p>
-        
+        <p style={{ fontSize: '13px', color: '#94a3b8', lineHeight: '1.5', flex: 1, margin: 0 }}>
+          {description}
+        </p>
+
+        {/* Botões de Ação */}
         {links && (links.live || links.github) && (
-          <div className="project-links-container">
+          <div style={{ marginTop: '20px', paddingTop: '14px', borderTop: '1px solid #1e293b', display: 'flex', gap: '10px', alignItems: 'center' }}>
             {links.live && (
               <a 
                 href={links.live} 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="project-link-btn live"
+                style={{
+                  flex: 1,
+                  textAlign: 'center',
+                  padding: '8px 12px',
+                  background: '#2563eb',
+                  color: '#ffffff',
+                  borderRadius: '6px',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  transition: 'background 0.2s ease'
+                }}
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                  <polyline points="15 3 21 3 21 9"></polyline>
-                  <line x1="10" y1="14" x2="21" y2="3"></line>
-                </svg>
-                Demo
+                Acessar Demo &rarr;
               </a>
             )}
             {links.github && (
@@ -62,12 +133,18 @@ export default function ProjectCard({ title, description, image, tags, links }: 
                 href={links.github} 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="project-link-btn github"
+                style={{
+                  padding: '8px 14px',
+                  background: '#1e293b',
+                  color: '#cbd5e1',
+                  border: '1px solid #334155',
+                  borderRadius: '6px',
+                  fontSize: '13px',
+                  fontWeight: 500,
+                  textDecoration: 'none'
+                }}
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                </svg>
-                Código
+                GitHub
               </a>
             )}
           </div>

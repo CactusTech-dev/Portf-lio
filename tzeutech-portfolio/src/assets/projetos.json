@@ -1,11 +1,42 @@
 [
   {
+    "id": "vitrinefc",
+    "title": "Loja Oficial Vitrine FC",
+    "description": "E-commerce e catálogo digital para moda esportiva multimarcas, com layout responsivo e foco em conversão e experiência de compra.",
+    "tags": ["React", "TypeScript", "Tailwind CSS", "E-commerce"],
+    "image": "/src/assets/projects/vitrinefc.png",
+    "links": {
+      "live": "https://loja-vitrinefc-multimarcas-nu.vercel.app/"
+    }
+  },
+  {
+    "id": "czar-autocenter",
+    "title": "Czar Autocenter",
+    "description": "Plataforma institucional e catálogo de serviços automotivos desenvolvida com design moderno, foco em agendamentos e atendimento ao cliente.",
+    "tags": ["React", "TypeScript", "Tailwind CSS", "Em Desenvolvimento"],
+    "image": "/src/assets/projects/czar-autocenter.png",
+    "links": {
+      "live": "https://czar-autocenter.lovable.app"
+    }
+  },
+  {
+    "id": "davi-psicologo",
+    "title": "Davi Teles - Psicólogo",
+    "description": "Website institucional e página de agendamento profissional, desenvolvida para fortalecer a presença digital e facilitar o contato direto com pacientes.",
+    "tags": ["React", "TypeScript", "Tailwind CSS", "Landing Page"],
+    "image": "/src/assets/projects/davi-psicologo.png",
+    "links": {
+      "live": "https://davi-teles-psicologo.vercel.app/"
+    }
+  },
+  {
     "id": "prolimp",
     "title": "ProLimp",
     "description": "Desenvolvimento do catálogo digital e institucional focado em otimizar a presença online e a exibição de produtos de limpeza técnica e profissional.",
-    "tags": ["HTML", "CSS", "JavaScript"],
+    "tags": ["HTML", "CSS", "JavaScript", "Catálogo"],
     "image": "/src/assets/projects/prolimp.png",
     "links": {
+      "live": "https://site-cat-logo-pro-limp.vercel.app/",
       "github": "https://github.com/CactusTech-dev/Site-Cat-logo-ProLimp"
     }
   },
@@ -16,38 +47,39 @@
     "tags": ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
     "image": "/src/assets/projects/unitasks.png",
     "links": {
+      "live": "https://misaelcsc.github.io/unitasks/",
       "github": "https://github.com/misaelcsc/unitasks"
     }
   },
   {
     "id": "geo-search",
-    "title": "Buscador de Empresas Regional",
-    "description": "Sistema inteligente de busca geográfica integrado à API do Google Maps, permitindo localizar prestadores de serviços e empresas locais filtrando por CEP ou cidade.",
-    "tags": ["React", "TypeScript", "Google Maps API", "Node.js"],
+    "title": "Buscador de Empresas Regional (Meu Lead App)",
+    "description": "Sistema inteligente de busca geográfica integrado à API do Google Maps para localização de prestadores de serviços e empresas locais filtrando por CEP ou cidade.",
+    "tags": ["React", "TypeScript", "Google Maps API", "Em Desenvolvimento"],
     "image": "/src/assets/projects/geosearch.png",
     "links": {
-      "live": "https://busca.tzeu.tech",
+      "live": "https://meu-lead-app.vercel.app/",
       "github": "https://github.com/tzeu/geo-search"
     }
   },
   {
-    "id": "robotica-sustentavel",
-    "title": "Logística Reversa - Instituto Robótica Sustentável",
-    "description": "Plataforma de gestão logística desenvolvida sob medida para o controle de coletas, triagem e destinação de resíduos eletrônicos e materiais recicláveis para o instituto.",
-    "tags": ["React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
-    "image": "/src/assets/projects/robotica-log.png",
+    "id": "linktree-festa-dos-doces",
+    "title": "Linktree Personalizado - Festa dos Doces",
+    "description": "Página de links institucional e catálogo de atendimento desenvolvida sob medida para centralizar pedidos e redes sociais da empresa.",
+    "tags": ["HTML", "CSS", "JavaScript", "Bio Link", "Taxa Única"],
+    "image": "/src/assets/projects/festa-dos-doces.png",
     "links": {
-      "live": "https://logistica.roboticasustentavel.org",
-      "github": "https://github.com/tzeu/robotica-logistics"
+      "live": "https://link-tree-personalizado-festa-dos-d.vercel.app/"
     }
   },
   {
     "id": "biolink-tzeu",
     "title": "TZEU Bio Links",
-    "description": "Nosso modelo de Linktree personalizado para empresas unificarem seus canais de atendimento e redes sociais. Layout premium otimizado e faturamento de taxa única (sem mensalidades).",
+    "description": "Modelo corporativo e personalizado de Linktree para empresas unificarem canais de atendimento e redes com layout exclusivo e taxa única.",
     "tags": ["HTML", "CSS", "JavaScript", "UI/UX", "Taxa Única"],
     "image": "/src/assets/projects/biolink.png",
     "links": {
+      "live": "https://pagina-links-dusky.vercel.app/",
       "github": "https://github.com/CactusTech-dev/pagina-links"
     }
   }

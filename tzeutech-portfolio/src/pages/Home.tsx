@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { projects } from '../data/projects';
+import projectsData from '../assets/projetos.json';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
 import ProjectCard from '../components/ProjectCard';
@@ -12,11 +12,14 @@ import misaelImg from '../assets/members/misael.jpg';
 import lucasImg from '../assets/members/lucas.jpg';
 
 export default function Home() {
+  // Pega os 3 primeiros projetos cadastrados no JSON para destaque na Home
+  const featuredProjects = (projectsData as any[]).slice(0, 3);
+
   return (
     <div className="home-container">
       <Header />
 
-      {/* 1. HERO SECTION (Modularized) */}
+      {/* 1. HERO SECTION */}
       <Hero />
 
       {/* 2. PROJECTS SECTION */}
@@ -30,8 +33,9 @@ export default function Home() {
             Ver todos os projetos <span>&rarr;</span>
           </Link>
         </div>
+
         <div className="projects-grid">
-          {projects.map((project) => (
+          {featuredProjects.map((project) => (
             <ProjectCard 
               key={project.id}
               title={project.title}
